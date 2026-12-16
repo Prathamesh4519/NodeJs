@@ -18,6 +18,10 @@ ${users.map((user)=>`<li>${user.first_name}</li>`).join('')}
 res.send(html);
 })
 
+app.get('/api/users',(req,res)=>{
+  return res.json(users);
+})
+
 app.route('/api/users/:id')
 .get((req,res)=>{
     const id=Number(req.params.id);
