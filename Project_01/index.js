@@ -1,9 +1,33 @@
 const express = require('express');
 const fs=require('fs');
 const users = require('./users');
+const mongoose=require('mongoose');
 
 const app = express();
 const PORT =8000;
+
+
+
+const userSchema=new mongoose.Schema({
+firstName:{
+    type : String,
+    required: true,
+},
+lastName:{
+    type:String,
+},
+email:{
+    type: String,
+    required: true,
+unique: true,
+},
+jobTitle:{
+    type: String,
+},
+gender:{
+    type: String,   
+}
+})
 
 app.use(express.urlencoded({extended:false}));
 
